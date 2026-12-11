@@ -1,33 +1,29 @@
-# OmniQuant AI — Connected Research Terminal
+# NeuralForge ML — Deep Learning Pipeline & Attention Visualizer
 
-> **Repositorio Privado** · Arquitectura visual y simulación de bucle de investigación cuantitativa en tiempo real.
+> **Proyecto Privado** · Visualización interactiva en tiempo real de las fases internas de entrenamiento, retropropagación (*backpropagation*) e inferencia en arquitecturas de aprendizaje profundo.
 
-## Descripción General
+## Descripción
 
-**OmniQuant AI Terminal** es una interfaz de monitoreo unificado diseñada para eliminar la fragmentación en el análisis de mercados. En lugar de presentar indicadores aislados en múltiples pestañas, la terminal organiza seis dimensiones críticas alrededor de un **bucle central de investigación (*Central Research Loop*)**, conectando el origen de la atención con la ejecución final.
+**NeuralForge ML** representa de forma visual e intuitiva lo que ocurre dentro de una red neuronal profunda durante un ciclo de aprendizaje (*Epoch*). En lugar de ver el entrenamiento como una caja negra que solo arroja métricas finales, esta interfaz descompone el flujo de tensores en **6 etapas conectadas alrededor de un bus sináptico**, mostrando cómo los datos se transforman en representaciones latentes, ajustan pesos mediante descenso de gradiente y convergen en inferencias precisas.
 
 ---
 
-## Arquitectura del Sistema (6 Nodos)
+## Etapas del Pipeline (6 Capas)
 
-| Nodo | Módulo | Función Analítica | Métrica / Salida Visual |
+| Etapa | Módulo | Proceso de Machine Learning | Representación Visual |
 | :--- | :--- | :--- | :--- |
-| **N01** | `omni.scanner` | **Discovery:** Detección temprana de anomalías de atención y velocidad de volumen. | Radar de escaneo y *Attention Velocity* (`15m`). |
-| **N02** | `omni.momentum` | **Trend:** Validación de régimen de tendencia y alineación multi-temporal. | Serie temporal continua y confirmación de ruptura. |
-| **N03** | `omni.orderbook` | **Liquidity:** Evaluación de profundidad del libro de órdenes y absorción de liquidez. | Desbalance *Bid/Ask* y estimación de *slippage*. |
-| **N04** | `omni.onchain` | **Wallet Flow:** Rastreo de acumulación en clústeres de billeteras de alta convicción. | Mapa de calor (*heatmap*) de actividad por clúster. |
-| **N05** | `omni.graph` | **Social Pulse:** Mapeo topológico de narrativas y detección de tráfico orgánico. | Grafo dinámico de nodos, aristas y saltos (*hops*). |
-| **N06** | `omni.router` | **Execution:** Enrutamiento algorítmico (TWAP / Split) tras validar los 5 nodos previos. | Línea de *checkpoints* verificados (`6/6`). |
+| **L01** | `core.tokenizer` | **Data Ingestion:** Tokenización, normalización y empaquetado de tensores por lotes (*batches*). | Escáner de matriz de tensores (`[B, Seq, Dim]`). |
+| **L02** | `optim.adamw` | **Gradient Descent:** Cálculo de la función de pérdida ($\mathcal{L}$) y tasa de aprendizaje adaptativa. | Curva de convergencia de *Training Loss* en vivo. |
+| **L03** | `nn.swiglu` | **Hidden Activations:** Propagación hacia adelante (*forward pass*) y activaciones no lineales por capa. | Barras dinámicas de activación neuronal y esparsidad. |
+| **L04** | `autograd.engine` | **Backpropagation:** Cálculo de derivadas parciales y actualización de parámetros sinápticos ($\Delta W$). | Matriz de calor (*heatmap*) de actualización de pesos. |
+| **L05** | `attn.flash2` | **Self-Attention:** Cálculo de relaciones contextuales entre tokens mediante matrices $Q, K, V$. | Grafo topológico dinámico de cabezas de atención. |
+| **L06** | `eval.metrics` | **Validation & Checkpoint:** Evaluación de generalización, *perplexity* y guardado de estado. | Línea temporal de *checkpoints* verificados por *epoch*. |
 
 ---
 
-## Requisitos e Instalación
+## Ejecución Local
 
-* **Python:** `3.10` o superior.
-* **Dependencias externas:** Ninguna (utiliza exclusivamente la biblioteca estándar de Python: `http.server`, `socketserver`, `webbrowser`, `threading`).
-
-### Ejecución Local
+No requiere dependencias externas ni entornos complejos; funciona directamente con la biblioteca estándar de Python (`3.10+`):
 
 ```bash
-cd D:\QuantTerminal
 py app.py
